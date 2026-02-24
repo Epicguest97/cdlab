@@ -3,11 +3,10 @@
 #include <string.h>
 #include "token.h"
 
-/* Lexer functions */
+
 void initLexer(const char *filename);
 int getNextToken(struct token *t);
 
-/* Global lookahead */
 struct token lookahead;
 
 void syntaxError(const char *expected)
@@ -33,14 +32,12 @@ void match(const char *expected)
     }
 }
 
-/* Forward declarations */
 void Program();
 void declarations();
 void data_type();
 void identifier_list();
 void assign_stat();
 
-/* Program → main () { declarations assign_stat } */
 void Program()
 {
     if (strcmp(lookahead.token_name, "main") == 0)
@@ -60,7 +57,6 @@ void Program()
     printf("Parsing Successful\n");
 }
 
-/* declarations → data-type identifier-list ; declarations | ε */
 void declarations()
 {
     if (strcmp(lookahead.token_name, "int") == 0 ||
@@ -71,10 +67,9 @@ void declarations()
         match(";");
         declarations();
     }
-    /* else epsilon */
+   
 }
 
-/* data-type → int | char */
 void data_type()
 {
     if (strcmp(lookahead.token_name, "int") == 0)
@@ -85,7 +80,7 @@ void data_type()
         syntaxError("int or char");
 }
 
-/* identifier-list → id | id , identifier-list */
+
 void identifier_list()
 {
     if (strcmp(lookahead.type, "id") == 0)
@@ -104,7 +99,6 @@ void identifier_list()
     }
 }
 
-/* assign_stat → id = id ; | id = num ; */
 void assign_stat()
 {
     if (strcmp(lookahead.type, "id") == 0)

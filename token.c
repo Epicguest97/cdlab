@@ -6,7 +6,6 @@
 
 #define MAX_LEX 100
 
-/* -------------------- KEYWORDS -------------------- */
 
 static const char *keywords[] = {
     "int", "float", "char", "if", "else",
@@ -15,13 +14,11 @@ static const char *keywords[] = {
 
 #define KEYWORD_COUNT (sizeof(keywords) / sizeof(keywords[0]))
 
-/* -------------------- LEXER STATE -------------------- */
 
 static FILE *sourceFile = NULL;
 static unsigned int row = 1, col = 0;
 static int currentChar = 0;
 
-/* -------------------- LEXER FUNCTIONS -------------------- */
 
 void initLexer(const char *filename)
 {
@@ -141,6 +138,14 @@ int getNextToken(struct token *t)
         int c = currentChar;
         if (c == EOF)
             return 0;
+
+        if (c == '#') {
+            while (currentChar != '\n' && currentChar != EOF)
+                nextChar();
+            if (currentChar == '\n')
+                nextChar();
+            continue;
+        }
 
         if (c == '/')
         {
